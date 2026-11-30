@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101c33">
+    <title>Forecast | Painel executivo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Foracast, início">
+          <span class="brand-mark">F</span>
+          <span>FORACAST<small>PAINEL EXECUTIVO</small></span>
+        </a>
+        <div class="sidebar-label">VISÃO GERAL</div>
+        <a class="nav-link active" href="#overview"><span aria-hidden="true">▦</span> Forecast</a>
+        <div class="sidebar-note">
+          <span class="live-dot"></span>
+          <div><strong>Dados de demonstração</strong><small>Valores fictícios para teste</small></div>
+        </div>
+        <div class="sidebar-footer">PLANEJAMENTO · OPERAÇÕES</div>
+      </aside>
+
+      <main id="overview" class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">Painel executivo <span>/</span> Forecast</div>
+          <div class="header-actions">
+            <span class="updated-label" id="updated-label">Dados de exemplo</span>
+            <button class="button button-outline" id="refresh-button" type="button"><span aria-hidden="true">↻</span> Atualizar agora</button>
+            <button class="button button-primary" id="print-button" type="button"><span aria-hidden="true">▤</span> Imprimir PDF</button>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">ACOMPANHAMENTO DE RECEITA</p>
+            <h1>Forecast de faturamento</h1>
+            <p class="subtitle">Visão mensal de carteira, compromissos e realizado para apoiar suas decisões.</p>
+          </div>
+          <label class="year-control">ANO
+            <select id="year-filter" aria-label="Filtrar por ano">
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="metric-grid" aria-label="Indicadores do período">
+          <article class="metric-card">
+            <div class="metric-top"><span>Carteira</span><span class="metric-icon purple">◫</span></div>
+            <strong id="metric-pipeline">—</strong>
+            <small>Pedidos abertos no período</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Firmado</span><span class="metric-icon blue">▣</span></div>
+            <strong id="metric-committed">—</strong>
+            <small>Comprometido no mês</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Realizado</span><span class="metric-icon green">↗</span></div>
+            <strong id="metric-realized">—</strong>
+            <small>Faturamento efetivado</small>
+          </article>
+          <article class="metric-card metric-sla">
+            <div class="metric-top"><span>SLA do período</span><span class="metric-icon amber">◎</span></div>
+            <strong id="metric-sla">—</strong>
+            <small>Realizado / Firmado</small>
+          </article>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-heading">
+            <div><h2>Ritmo mensal</h2><p>Comparativo de carteira, firmado e realizado</p></div>
+            <label class="category-control">FRENTE
+              <select id="category-filter" aria-label="Filtrar por frente">
+                <option value="all">Todas as frentes</option>
+                <option value="Revenda">Revenda</option>
+                <option value="Integração">Integração</option>
+                <option value="Cliente Estratégico">Cliente Estratégico</option>
+                <option value="Serviços">Serviços</option>
+              </select>
+            </label>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-dot pipeline-dot"></i> Carteira</span>
+            <span><i class="legend-dot committed-dot"></i> Firmado</span>
+            <span><i class="legend-dot realized-dot"></i> Realizado</span>
+          </div>
+          <div id="monthly-chart" class="monthly-chart" role="img" aria-label="Gráfico mensal comparando carteira, firmado e realizado"></div>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-heading table-heading">
+            <div><h2>Detalhamento mensal</h2><p id="table-caption">Valores por frente de atuação</p></div>
+            <span class="table-unit">VALORES EM R$</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>MÊS</th><th>FRENTE</th><th>CARTEIRA</th><th>FIRMADO</th><th>REALIZADO</th><th>SLA</th></tr></thead>
+              <tbody id="forecast-rows"></tbody>
+              <tfoot id="forecast-totals"></tfoot>
+            </table>
+          </div>
+        </section>
+        <footer class="page-footer">Painel de demonstração · Valores fictícios para teste</footer>
+      </main>
+    </div>
+    <input id="workbook-input" type="file" accept=".xlsx,.xls,.xlsm" hidden>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
